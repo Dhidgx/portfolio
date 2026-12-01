@@ -26,7 +26,7 @@ export function CopyEmail({ email }: { email: string }) {
       <button
         type="button"
         onClick={copy}
-        className="inline-flex min-h-11 min-w-[9.5rem] items-center justify-center gap-2 rounded-lg border border-white/30 px-4 text-small font-semibold text-white hover:border-white hover:bg-white/10 motion-safe:transition-colors"
+        className="inline-flex min-h-11 min-w-[9.5rem] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 text-small font-semibold text-white hover:border-white/35 hover:bg-white/[0.07] motion-safe:transition-colors"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4.5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
           {copied ? (

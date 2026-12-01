@@ -11,10 +11,14 @@
     <meta charset="utf-8" />
     <style>
       @font-face {
-        font-family: "Plus Jakarta Sans";
-        font-weight: 200 800;
-        src: url("../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2")
-          format("woff2");
+        font-family: "Sora";
+        font-weight: 100 800;
+        src: url("../node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Inter";
+        font-weight: 100 900;
+        src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
       }
       * {
         box-sizing: border-box;
@@ -28,20 +32,40 @@
       }
       body {
         position: relative;
-        background: #0b1f3f;
+        background: #060b12;
         color: #ffffff;
-        font-family: "Plus Jakarta Sans", sans-serif;
+        font-family: "Inter", sans-serif;
         -webkit-font-smoothing: antialiased;
       }
       .grid {
         position: absolute;
         inset: 0;
         background-image:
-          linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-          linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-        background-size: 32px 32px;
+          linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+        background-size: 48px 48px;
         background-position: -1px -1px;
         mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+      }
+      .glow-a,
+      .glow-b {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+      }
+      .glow-a {
+        width: 560px;
+        height: 560px;
+        right: -180px;
+        top: -260px;
+        background: rgb(45 212 191 / 0.18);
+      }
+      .glow-b {
+        width: 520px;
+        height: 520px;
+        left: -220px;
+        bottom: -280px;
+        background: rgb(99 102 241 / 0.24);
       }
       .text {
         position: absolute;
@@ -58,6 +82,7 @@
       }
       h1 {
         margin-top: auto;
+        font-family: "Sora", sans-serif;
         font-size: 84px;
         line-height: 1;
         font-weight: 700;
@@ -67,13 +92,16 @@
         margin-top: 24px;
         font-size: 30px;
         font-weight: 600;
-        color: #8cb8ff;
+        background: linear-gradient(90deg, #2dd4bf, #38bdf8 50%, #6366f1);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
         letter-spacing: -0.01em;
       }
       .url {
         margin-top: 40px;
         font-size: 22px;
-        color: rgb(255 255 255 / 0.7);
+        color: #94a3b8;
       }
       .diagram {
         position: absolute;
@@ -84,12 +112,21 @@
     </style>
   </head>
   <body>
+    <div class="glow-a"></div>
+    <div class="glow-b"></div>
     <div class="grid"></div>
 
     <div class="text">
       <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#132C55" stroke="#8CB8FF" stroke-opacity="0.6" />
-        <g fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <linearGradient id="mark-g" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#2DD4BF" />
+            <stop offset="0.5" stop-color="#38BDF8" />
+            <stop offset="1" stop-color="#6366F1" />
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="14" fill="#0D1522" stroke="#2A3850" />
+        <g fill="none" stroke="url(#mark-g)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 44V20l9 13 9-13v24" />
           <path d="M38 20v24M52 20v24M38 32h14" />
         </g>
@@ -100,7 +137,7 @@
     </div>
 
     <!-- The hero's multi-agent schematic, static. -->
-    <svg class="diagram" viewBox="0 0 520 380" aria-hidden="true" font-family="Plus Jakarta Sans">
+    <svg class="diagram" viewBox="0 0 520 380" aria-hidden="true" font-family="Inter">
       <defs>
         <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="520" height="380">
           <feGaussianBlur stdDeviation="14" />
@@ -108,8 +145,13 @@
         <filter id="dot" filterUnits="userSpaceOnUse" x="0" y="0" width="520" height="380">
           <feGaussianBlur stdDeviation="2.5" />
         </filter>
+        <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#2DD4BF" />
+          <stop offset="0.5" stop-color="#38BDF8" />
+          <stop offset="1" stop-color="#6366F1" />
+        </linearGradient>
       </defs>
-      <g fill="none" stroke="#8CB8FF" stroke-opacity="0.5" stroke-width="1.25">
+      <g fill="none" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.25">
         <path d="M214 148 L128 76" />
         <path d="M306 148 L392 76" />
         <path d="M176 190 H140" />
@@ -117,21 +159,21 @@
         <path d="M214 232 L128 304" />
         <path d="M306 232 L392 304" />
       </g>
-      <circle cx="160" cy="98" r="7" fill="#8CB8FF" opacity="0.6" filter="url(#dot)" />
+      <circle cx="160" cy="98" r="7" fill="#38BDF8" opacity="0.6" filter="url(#dot)" />
       <circle cx="160" cy="98" r="2.5" fill="#FFFFFF" />
-      <circle cx="351" cy="266" r="7" fill="#8CB8FF" opacity="0.6" filter="url(#dot)" />
+      <circle cx="351" cy="266" r="7" fill="#38BDF8" opacity="0.6" filter="url(#dot)" />
       <circle cx="351" cy="266" r="2.5" fill="#FFFFFF" />
-      <rect x="170" y="142" width="180" height="96" rx="18" fill="#8CB8FF" opacity="0.28" filter="url(#glow)" />
-      <rect x="176" y="148" width="168" height="84" rx="14" fill="#132C55" stroke="#8CB8FF" stroke-width="1.5" />
+      <rect x="170" y="142" width="180" height="96" rx="18" fill="#38BDF8" opacity="0.3" filter="url(#glow)" />
+      <rect x="176" y="148" width="168" height="84" rx="14" fill="#121C2C" stroke="url(#brand)" stroke-width="1.75" />
       <text x="260" y="188" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">Orchestrator</text>
-      <text x="260" y="208" text-anchor="middle" font-size="13" fill="#8CB8FF">LangGraph + AutoGen</text>
-      <g fill="#132C55" stroke="#8CB8FF" stroke-opacity="0.9">
+      <text x="260" y="208" text-anchor="middle" font-size="13" fill="#2DD4BF">LangGraph + AutoGen</text>
+      <g fill="#0D1522" stroke="#38BDF8" stroke-opacity="0.55">
         <rect x="8" y="24" width="156" height="52" rx="10" />
         <rect x="356" y="24" width="156" height="52" rx="10" />
         <rect x="8" y="304" width="156" height="52" rx="10" />
         <rect x="356" y="304" width="156" height="52" rx="10" />
       </g>
-      <g fill="#0B1F3F" stroke="#8CB8FF" stroke-opacity="0.7" stroke-dasharray="4 3">
+      <g fill="#060B12" stroke="#6366F1" stroke-opacity="0.8" stroke-dasharray="4 3">
         <rect x="8" y="162" width="132" height="56" rx="10" />
         <rect x="380" y="162" width="132" height="56" rx="10" />
       </g>

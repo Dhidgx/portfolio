@@ -1,14 +1,18 @@
 import Link from "next/link";
 import { nav, site } from "@/lib/site";
 
-const linkClass = "inline-flex min-h-11 items-center text-white/75 hover:text-white motion-safe:transition-colors";
+const linkClass = "inline-flex min-h-11 items-center text-muted hover:text-white motion-safe:transition-colors";
 
 export function SiteFooter() {
   return (
-    <footer className="on-dark bg-navy-950 text-white">
+    <footer className="border-t border-line bg-bg text-white">
       <div className="mx-auto max-w-page px-6 pt-14 sm:px-8">
-        <div className="grid gap-8 border-b border-navy-600 pb-10 md:grid-cols-12 md:items-start">
-          <Link href="/" className="inline-flex min-h-11 items-center self-start font-bold tracking-tight md:col-span-4">
+        <div className="grid gap-8 border-b border-line pb-10 md:grid-cols-12 md:items-start">
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-center gap-2.5 self-start font-display font-semibold tracking-tight md:col-span-4"
+          >
+            <span aria-hidden="true" className="brand-fill size-2.5 rounded-full" />
             {site.name}
           </Link>
           <nav aria-label="Footer" className="md:col-span-5">
@@ -35,7 +39,7 @@ export function SiteFooter() {
             </li>
           </ul>
         </div>
-        <p className="py-6 text-small text-white/70">
+        <p className="py-6 text-small text-muted">
           © {new Date().getFullYear()} {site.name}. Built with Next.js and Tailwind CSS.
         </p>
       </div>

@@ -6,7 +6,7 @@ type PipelineProps = {
   size?: "md" | "lg";
 };
 
-// A project's real stages, in order, for a navy diagram panel. The last stage is the output, so it's in sky.
+// A project's real stages, in order, for a dark diagram panel. The last stage is the output, so it gets the gradient.
 // The flow follows the width of its panel (a container query), not the viewport: it runs horizontally
 // when the panel has room for five readable nodes and vertically when it doesn't, so labels never overflow.
 // The parent must have the `@container` class. Class names are written out in full so Tailwind can find them.
@@ -35,7 +35,7 @@ export function Pipeline({ stages, label, size = "md" }: PipelineProps) {
           <li key={stage} className="relative flex">
             <span
               className={`flex w-full items-center justify-center rounded-xl border text-center leading-snug wrap-break-word hyphens-auto ${layout.node} ${
-                isOutput ? "border-sky bg-sky font-semibold text-navy-950" : "border-navy-600 bg-navy-800 text-white"
+                isOutput ? "brand-fill border-transparent font-semibold text-ink" : "border-line-strong bg-raised text-fg"
               }`}
             >
               {stage}

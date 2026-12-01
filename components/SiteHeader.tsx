@@ -6,8 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { button } from "@/components/button";
 import { nav, site } from "@/lib/site";
 
-// Transparent with white text while the page's first navy band (marked data-hero) is under it,
-// solid white once that band scrolls away. On phones the links move into a menu panel.
+// Transparent while the page's hero (marked data-hero) is under it; once the hero scrolls away it
+// turns into a dark, slightly see-through bar with a hairline border. On phones the links move into a menu panel.
 export function SiteHeader() {
   const pathname = usePathname();
   const [overHero, setOverHero] = useState(true);
@@ -71,12 +71,16 @@ export function SiteHeader() {
         const next = event.relatedTarget as Node | null;
         if (open && next && !event.currentTarget.contains(next)) setOpen(false);
       }}
-      className={`fixed inset-x-0 top-0 z-40 border-b motion-safe:transition-colors motion-safe:duration-200 ${
-        solid ? "border-line bg-white text-ink" : "on-dark border-transparent bg-transparent text-white"
+      className={`fixed inset-x-0 top-0 z-40 border-b text-white motion-safe:transition-colors motion-safe:duration-200 ${
+        solid ? "border-line bg-bg/85 backdrop-blur-md" : "border-transparent bg-transparent"
       }`}
     >
       <div className="mx-auto flex h-(--header-h) max-w-page items-center justify-between gap-6 px-6 sm:px-8">
-        <Link href="/" className="-mx-1 inline-flex min-h-11 items-center rounded-md px-1 font-bold tracking-tight">
+        <Link
+          href="/"
+          className="-mx-1 inline-flex min-h-11 items-center gap-2.5 rounded-md px-1 font-display font-semibold tracking-tight"
+        >
+          <span aria-hidden="true" className="brand-fill size-2.5 rounded-full shadow-[0_0_12px_rgb(56_189_248/0.8)]" />
           {site.name}
         </Link>
 
@@ -86,16 +90,14 @@ export function SiteHeader() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={`inline-flex min-h-11 items-center rounded-md px-3 text-small font-medium motion-safe:transition-colors ${
-                    solid ? "text-slate hover:text-ink" : "text-white/80 hover:text-white"
-                  }`}
+                  className="inline-flex min-h-11 items-center rounded-md px-3 text-small font-medium text-white/70 hover:text-white motion-safe:transition-colors"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
             <li className="ml-3">
-              <a href={site.resume} download className={button(solid ? "accent" : "outlineOnNavy", "sm")}>
+              <a href={site.resume} download className={button("ghost", "sm")}>
                 Resume
               </a>
             </li>
@@ -117,7 +119,7 @@ export function SiteHeader() {
         </button>
       </div>
 
-      <div id="site-menu" ref={panelRef} hidden={!open} className="border-t border-line bg-white text-ink lg:hidden">
+      <div id="site-menu" ref={panelRef} hidden={!open} className="border-t border-line bg-bg text-white lg:hidden">
         <nav aria-label="Main" className="mx-auto max-w-page px-6 pb-6 pt-2 sm:px-8">
           <ul className="divide-y divide-line">
             {nav.map((item) => (
@@ -132,7 +134,7 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <a href={site.resume} download className={`mt-4 w-full ${button("accent")}`}>
+          <a href={site.resume} download className={`mt-4 w-full ${button("brand")}`}>
             Resume
           </a>
         </nav>

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-// Schematic of the multi-agent assistant built at Webevis Technologies, drawn for a navy background.
+// Schematic of the multi-agent assistant built at Webevis Technologies, drawn for a dark background.
 // Solid boxes are task agents; dashed boxes are the shared data and models.
 // Two layouts: landscape from 640px up, portrait on phones so the labels stay readable.
 
@@ -73,13 +73,18 @@ function Diagram({ layout }: { layout: Layout }) {
         <filter id={`${name}-glow`} filterUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
           <feGaussianBlur stdDeviation="14" />
         </filter>
+        <linearGradient id={`${name}-brand`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#2DD4BF" />
+          <stop offset="0.5" stopColor="#38BDF8" />
+          <stop offset="1" stopColor="#6366F1" />
+        </linearGradient>
         <filter id={`${name}-pulse`} filterUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
           <feGaussianBlur stdDeviation="2.5" />
         </filter>
       </defs>
 
       {layout.nodes.map((n) => (
-        <path key={`edge-${n.id}`} d={n.edge} fill="none" className="stroke-sky/50" strokeWidth={1.25} />
+        <path key={`edge-${n.id}`} d={n.edge} fill="none" className="stroke-sky/40" strokeWidth={1.25} />
       ))}
 
       {layout.nodes
@@ -104,12 +109,12 @@ function Diagram({ layout }: { layout: Layout }) {
           );
         })}
 
-      <rect x={o.x - 6} y={o.y - 6} width={o.w + 12} height={o.h + 12} rx={18} className="fill-sky" opacity={0.28} filter={`url(#${name}-glow)`} />
-      <rect x={o.x} y={o.y} width={o.w} height={o.h} rx={14} className="fill-navy-800 stroke-sky" strokeWidth={1.5} />
+      <rect x={o.x - 6} y={o.y - 6} width={o.w + 12} height={o.h + 12} rx={18} className="fill-sky" opacity={0.3} filter={`url(#${name}-glow)`} />
+      <rect x={o.x} y={o.y} width={o.w} height={o.h} rx={14} className="fill-raised" stroke={`url(#${name}-brand)`} strokeWidth={1.75} />
       <text x={cx} y={cy - 2} textAnchor="middle" fontSize={17} fontWeight={700} className="fill-white">
         Orchestrator
       </text>
-      <text x={cx} y={cy + 18} textAnchor="middle" fontSize={13} className="fill-sky">
+      <text x={cx} y={cy + 18} textAnchor="middle" fontSize={13} className="fill-aqua">
         LangGraph + AutoGen
       </text>
 
@@ -124,8 +129,8 @@ function Diagram({ layout }: { layout: Layout }) {
               width={box.w}
               height={box.h}
               rx={10}
-              className={label.kind === "agent" ? "fill-navy-800 stroke-sky" : "fill-navy-900 stroke-sky"}
-              strokeOpacity={label.kind === "agent" ? 0.9 : 0.7}
+              className={label.kind === "agent" ? "fill-surface stroke-sky" : "fill-bg stroke-indigo"}
+              strokeOpacity={label.kind === "agent" ? 0.55 : 0.8}
               strokeDasharray={label.kind === "resource" ? "4 3" : undefined}
               strokeWidth={1}
             />
@@ -155,7 +160,7 @@ export function AgentSchematic() {
     <figure className="w-full">
       <Diagram layout={wide} />
       <Diagram layout={tall} />
-      <figcaption className="mt-4 max-w-[52ch] text-small text-white/70">
+      <figcaption className="mt-4 max-w-[52ch] text-small text-muted">
         The multi-agent assistant I built at Webevis Technologies. Solid boxes are agents; dashed boxes are the data and
         models they share.
       </figcaption>
